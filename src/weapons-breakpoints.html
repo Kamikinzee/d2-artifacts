@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weapons Stat Breakpoints</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE work: a PvP reference card for one player, dense and exact
+   IDEA a precision gauge: the Weapons stat as one long scale from 100 to 200, each archetype's breakpoint a mark on it
+   PICTURE a ladder of seven bars, each filled to its breakpoint, with one orange pointer for your current Weapons crossing them all
+   COLOUR aluminium ground, black ink, orange pointer, grey for breakpoints you haven't reached; night is the same on graphite
+   TYPE Geist throughout, heavy for the readout, regular for text
+   LAYOUT title and readout across the top, gauge full width, then table, inventory, caveats; the phone stacks with the slider bar sticky */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#0b0b0c,#f1f1f2);--muted:light-dark(#55585e,#a2a5ab);--line:light-dark(#c9cbcf,#33353a);--track:light-dark(#d4d6da,#2a2c30);--on:#ff4f00;--onsoft:light-dark(#ffd9c7,#4a2414);--ok:light-dark(#1d7a46,#5cd08f);--warn:light-dark(#8a5a00,#f0b64a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,4vw)}
+header{padding:36px 0 18px;border-top:6px solid var(--ink)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.lede{max-width:68ch;margin:0;color:var(--ink)}
+.lede b{font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.barin{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.read{display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.read .v{font-size:clamp(40px,6vw,60px);font-weight:700;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.read .u{color:var(--muted);font-size:14px}
+.bonus{text-align:right;white-space:nowrap}
+.bonus .p{font-size:clamp(26px,3.6vw,36px);font-weight:700;color:var(--on);line-height:1;font-variant-numeric:tabular-nums}
+.bonus .s{font-size:13px;color:var(--muted)}
+input[type=range]{width:100%;height:44px;background:transparent;-webkit-appearance:none;appearance:none;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;background:linear-gradient(90deg,var(--on) var(--f,50%),var(--track) var(--f,50%));border-radius:3px}
+input[type=range]::-moz-range-track{height:6px;background:var(--track);border-radius:3px}
+input[type=range]::-moz-range-progress{height:6px;background:var(--on);border-radius:3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid var(--on)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--ink);border:4px solid var(--on)}
+input[type=range]:focus-visible{outline:2px solid var(--on);outline-offset:4px}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.presets button{font:500 14px Geist,system-ui,sans-serif;min-height:36px;padding:0 12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.presets button:focus-visible{outline:2px solid var(--on);outline-offset:2px}
+.presets button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+section{padding:28px 0;border-bottom:1px solid var(--line)}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 16px;max-width:70ch}
+.gauge{position:relative;padding:6px 0 30px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4.2em;gap:14px;align-items:center;padding:7px 0}
+.row .nm{font-weight:600;line-height:1.25}
+.row .nm small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.trk{position:relative;height:22px;background:var(--track);border-radius:3px}
+.fill{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--muted) 45%,transparent);border-radius:3px 0 0 3px}
+.row.hit .fill{background:var(--on)}
+.mark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.row .th{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.hit .th{color:var(--on)}
+.ptr{position:absolute;top:0;bottom:24px;width:0;border-left:2px dashed var(--on);pointer-events:none;transition:left .15s}
+.axis{position:absolute;bottom:0;height:20px;font-size:13px;color:var(--muted)}
+.axis span{position:absolute;transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--muted);border-bottom:2px solid var(--ink);padding:8px 10px 8px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+td.n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.t-ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.t-farm{background:var(--onsoft);color:light-dark(#9a3000,#ffb08a)}
+.t-hold{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.card h3{font-size:18px;margin:0 0 8px}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:6px 0}
+.math{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:6px}
+.math div{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.math b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.math span{font-size:13px;color:var(--muted)}
+footer{padding:24px 0 48px;color:var(--muted);font-size:14px}
+footer a{color:var(--ink)}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .barin{grid-template-columns:auto minmax(0,1fr);gap:4px 14px}
+ .barin .sl{grid-column:1/-1;grid-row:2}
+ .row{grid-template-columns:minmax(0,1fr) 3.6em;gap:4px 10px}
+ .row .nm{grid-column:1/-1}
+ .row .trk{grid-column:1}
+ .ptr{display:none}
+ table{font-size:14px}
+ .stack thead{display:none}
+ .stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}
+ .stack td::before{content:attr(data-l);color:var(--muted);font-size:13px;text-align:left;flex:none}
+}
+@media(prefers-reduced-motion:reduce){.ptr{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Weapons stat breakpoints in PvP</h1>
+  <p class="lede">Every Weapons point above 100 adds about <b>0.05% damage against Guardians</b>, so 160 is +3% and 200 is +5%. That's nothing on most guns. But seven archetypes sit right on the edge of needing one fewer shot, and that small bump gets them there. Drag the gauge to see which ones your Weapons stat reaches.</p>
+</header>
+</div>
+
+<div class="bar" role="group" aria-label="Your Weapons stat">
+  <div class="wrap barin">
+    <div class="read"><span class="v" id="val">170</span><span class="u">Weapons</span></div>
+    <div class="sl">
+      <label for="w" style="position:absolute;left:-9999px">Weapons stat</label>
+      <input type="range" id="w" min="100" max="200" step="1" value="170">
+      <div class="presets" id="presets"></div>
+    </div>
+    <div class="bonus"><div class="p" id="pct">+3.5%</div><div class="s" id="cnt">3 of 7 breakpoints</div></div>
+  </div>
+</div>
+
+<div class="wrap">
+<section aria-labelledby="g-h">
+  <h2 id="g-h">The gauge</h2>
+  <p class="sub">Each bar runs from 100 to that archetype's breakpoint. Orange means your Weapons stat reaches it. Some breakpoints only work with a specific perk on the gun, and the table below says which.</p>
+  <div class="gauge" id="gauge"></div>
+</section>
+
+<section aria-labelledby="t-h">
+  <h2 id="t-h">Breakpoints, and what you own for each</h2>
+  <p class="sub">Breakpoints come from the D2 TTK cheatsheet (Jan 2026, Renegades). GameRant's June 2026 PvP list confirms the B-7 number. "You" is your DIM export from Nov 22.</p>
+  <div class="tw">
+  <table class="stack" id="tbl">
+    <thead><tr><th>Weapons</th><th>Archetype</th><th>Perk needed</th><th>Time to kill</th><th>Guns</th><th>You</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="o-h">
+  <h2 id="o-h">What to do with it</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>Works today</h3>
+      <ul>
+        <li><b>Sidearm at 168.</b> This is the biggest jump on the list, and you can use it now. You have three copies of The Last Dance and one Last of the Legion, all older versions. Weapon tier doesn't affect the Weapons stat, so they still work.</li>
+        <li><b>Lightweight SMG at 186.</b> You have a stack of Out of Bounds and Multimach CCX copies, and no perk is required.</li>
+        <li><b>Lightweight pulse at 187.</b> Infinite Paths 8, Nightshade and Battle Scar.</li>
+        <li><b>Voltaic Shade at 165:</b> two of your copies have Overclocked Heatsink, but nobody has published the faster TTK yet. Don't build around it until someone does.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Worth farming</h3>
+      <ul>
+        <li><b>Modified B-7 Pistol with Overclocked Heatsink.</b> Your T5 has Projection Fuse instead. Overclocked Heatsink is in the current pool. LFCarry's Nov 2026 page lists Hammer-Forged Rifling, Delicate Tuning and Opening Shot for the rest of the roll. I couldn't confirm that with a second source.</li>
+        <li><b>M-17 Fast Talker with Overclocked Heatsink.</b> You own six and none has it. At 145 it's the cheapest breakpoint here.</li>
+        <li><b>A 180 hand cannon with enhanced Precision Instrument.</b> Your T3 Trust and old Word of Crota have the plain version. You'd want a higher-tier Trust from Trials. I don't know which tier the enhanced perk starts at.</li>
+        <li><b>Uncivil Discourse</b> is a 180 Dynamic Heat hand cannon that can roll Overclocked Heatsink. It uses special ammo, though, and nobody has tested whether the B-7 breakpoint carries over.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="c-h">
+  <h2 id="c-h">The cost</h2>
+  <p class="sub">Every Weapons point comes out of another stat, usually Health. TheGamer's armor guide says to put Health first unless you're hitting a specific breakpoint. So only build for one if a gun on this list is your main primary, and stop at its number: points past the last breakpoint you use do almost nothing.</p>
+  <div class="math" id="math"></div>
+  <p class="sub" style="margin-top:14px">How to get there: armor 3.0 pieces roll their own stats, Weapons Mod gives +10 and Minor Weapons Mod gives +5. Build the set in DIM's Loadout Optimizer with Weapons set to the minimum you need, then let Health take the rest.</p>
+</section>
+
+<section aria-labelledby="k-h">
+  <h2 id="k-h">What isn't settled</h2>
+  <div class="cols">
+    <div class="card"><h3>The bonus size</h3><p style="margin:0">The cheatsheet works from 0.05% per point (5% at 200). A pre-launch Edge of Fate explainer from Sportskeeda said 0 to 6% across 100 to 200. The breakpoint numbers were tested in game, so they hold either way, but the percentage in the readout could be slightly low.</p></div>
+    <div class="card"><h3>Dates</h3><p style="margin:0">No source is newer than June 2026, and I found no patch note since then that changes the mechanic. Check again after any sandbox patch, since one TTK tweak can move a breakpoint.</p></div>
+  </div>
+</section>
+
+<footer>
+  Sources: D2 TTK cheatsheet (Jan 2026, Renegades) · GameRant's best PvP weapons list (Jun 2026) · LFCarry's Modified B-7 page (Nov 2026) · TheGamer's armor stats guide ·
+  <a href="https://www.sportskeeda.com/mmo/complete-stat-rework-explained-destiny-2-the-edge-fate" target="_blank" rel="noopener">Sportskeeda Edge of Fate stat rework</a>.
+  Inventory from Spinz's DIM export, Nov 22 2026.
+</footer>
+</div>
+
+<script>
+{
+const BP = [
+  {w:145, arch:"900 Balanced Heat SMG", short:"Heat SMG", perk:"Overclocked Heatsink", ttk:["0.73s","0.67s"], guns:"M-17 Fast Talker", you:"farm", yt:"6 copies, none with OCH"},
+  {w:165, arch:"260 Balanced Heat scout", short:"Heat scout", perk:"Overclocked Heatsink", ttk:["0.93s","not published"], guns:"Voltaic Shade", you:"hold", yt:"2 copies with OCH"},
+  {w:168, arch:"491 Adaptive Burst sidearm", short:"Burst sidearm", perk:"None", ttk:["0.73s","0.50s"], guns:"The Last Dance, Last of the Legion", you:"ok", yt:"Ready"},
+  {w:169, arch:"180 Precision hand cannon", short:"180 HC", perk:"Enhanced Precision Instrument", ttk:["1.00s","0.67s"], guns:"Trust, Word of Crota", you:"farm", yt:"Plain PI only"},
+  {w:180, lo:177, arch:"180 Dynamic Heat hand cannon", short:"Heat HC", perk:"Overclocked Heatsink", ttk:["1.00s","0.67s"], guns:"Modified B-7 Pistol (Uncivil Discourse untested)", you:"farm", yt:"T5 has Projection Fuse"},
+  {w:186, arch:"900 Lightweight SMG", short:"Light SMG", perk:"None", ttk:["0.73s","0.67s"], guns:"Out of Bounds, Multimach CCX", you:"ok", yt:"Ready"},
+  {w:187, arch:"450 Lightweight pulse", short:"Light pulse", perk:"None", ttk:["0.87s","0.80s"], guns:"Infinite Paths 8, Nightshade, Battle Scar", you:"ok", yt:"Ready"}
+];
+const TAG = {ok:["t-ok","Ready"], farm:["t-farm","Farm"], hold:["t-hold","Wait"]};
+const PRESETS = [100,145,168,180,187,200];
+const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pos = v=>(v-100)/100*100;
+const rng = document.getElementById("w");
+const gauge = document.getElementById("gauge");
+
+gauge.innerHTML = BP.map((b,i)=>`<div class="row" id="r${i}">
+  <div class="nm">${esc(b.arch)}<small>${esc(b.perk==="None"?"No perk needed":b.perk)}</small></div>
+  <div class="trk"><div class="fill" style="width:${pos(b.w)}%"></div><div class="mark" style="left:calc(${pos(b.w)}% - 1px)"></div></div>
+  <div class="th">${b.lo?b.lo+"–":""}${b.w}</div></div>`).join("")
+  + `<div class="ptr" id="ptr"></div><div class="axis" id="axis">${[100,125,150,175,200].map(v=>`<span style="left:${pos(v)}%">${v}</span>`).join("")}</div>`;
+
+document.querySelector("#tbl tbody").innerHTML = BP.map(b=>`<tr>
+  <td class="n" data-l="Weapons">${b.lo?b.lo+"–":""}${b.w}</td>
+  <td data-l="Archetype">${esc(b.arch)}</td>
+  <td data-l="Perk needed">${esc(b.perk)}</td>
+  <td data-l="Time to kill"><span><span class="nw">${esc(b.ttk[0])}</span> → <span class="nw">${esc(b.ttk[1])}</span></span></td>
+  <td data-l="Guns">${esc(b.guns)}</td>
+  <td data-l="You"><span><span class="tag ${TAG[b.you][0]}">${TAG[b.you][1]}</span> <span style="font-size:13px;color:var(--muted)">${esc(b.yt)}</span></span></td></tr>`).join("");
+
+document.getElementById("presets").innerHTML = PRESETS.map(p=>`<button type="button" data-v="${p}" aria-pressed="false">${p}</button>`).join("");
+
+const placePtr = ()=>{
+  const trk = gauge.querySelector(".trk"), ptr = document.getElementById("ptr"), axis = document.getElementById("axis");
+  if(!trk) return;
+  const g = gauge.getBoundingClientRect(), t = trk.getBoundingClientRect();
+  axis.style.left = (t.left-g.left)+"px"; axis.style.width = t.width+"px";
+  ptr.style.left = (t.left-g.left + t.width*pos(+rng.value)/100)+"px";
+};
+
+const set = v=>{
+  v = Math.max(100,Math.min(200,Math.round(v)));
+  rng.value = v;
+  rng.style.setProperty("--f", pos(v)+"%");
+  document.getElementById("val").textContent = v;
+  document.getElementById("pct").textContent = "+"+((v-100)*0.05).toFixed(2).replace(/0$/,"")+"%";
+  let n = 0;
+  BP.forEach((b,i)=>{const hit = v>=b.w; if(hit) n++; document.getElementById("r"+i).classList.toggle("hit",hit);});
+  document.getElementById("cnt").textContent = n+" of 7 breakpoints";
+  document.querySelectorAll("#presets button").forEach(btn=>btn.setAttribute("aria-pressed", +btn.dataset.v===v ? "true":"false"));
+  const hp = v-100;
+  document.getElementById("math").innerHTML = [
+    [`+${((v-100)*0.05).toFixed(2)}%`, "damage against Guardians"],
+    [`${hp}`, "Weapons points above 100, taken from other stats"],
+    [`${Math.ceil(hp/10)}`, "Weapons Mods (+10) if mods paid for all of it"],
+    [`${n} of 7`, "breakpoints reached"]
+  ].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
+  placePtr();
+  try{ localStorage.setItem("wpnStat", v); }catch(e){}
+};
+
+rng.addEventListener("input", ()=>set(+rng.value));
+document.getElementById("presets").addEventListener("click", e=>{const b = e.target.closest("button"); if(b) set(+b.dataset.v);});
+const ro = new ResizeObserver(placePtr); ro.observe(gauge);
+let start = 170;
+try{ const s = +localStorage.getItem("wpnStat"); if(s>=100 && s<=200) start = s; }catch(e){}
+set(start);
+}
+</script>
+</body>
+</html>
