@@ -6765,6 +6765,218 @@
    }
   },
   {
+   "id": "harrow-dps:titan:qua-nilus-ii",
+   "weapon": "Qua Nilus II",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Titan) sheet: Titan · Arc Thundercrash",
+   "perks": {
+    "col1": "Arrowhead Brake / Corkscrew Rifling",
+    "col2": "Tactical Mag / Flared Magwell",
+    "trait1": "Slice / Encore",
+    "trait2": "Hatchling / Surrounded",
+    "masterwork": "Range"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:titan:psi-aeterna-iv",
+   "weapon": "Psi Aeterna IV",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Titan) sheet: Titan · Arc Thundercrash",
+   "perks": {
+    "col1": "Quick Launch / Confined Launch",
+    "col2": "Implosion Rounds / High-Explosive Ordnance",
+    "trait1": "Trickle Charge / Eddy Current",
+    "trait2": "Jolting Feedback / Rolling Storm",
+    "masterwork": "Handling"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:titan:truth",
+   "weapon": "Truth",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Titan) sheet: Titan · Arc Thundercrash",
+   "perks": {},
+   "info": {
+    "Intrinsic": "Prototype Trueseeker",
+    "Tip": "Hit all 3 rockets in a mag to buff the next mag"
+   }
+  },
+  {
+   "id": "harrow-dps:warlock:qua-nilus-ii",
+   "weapon": "Qua Nilus II",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Warlock) sheet: Warlock · Well + Divinity Support",
+   "perks": {
+    "col1": "Arrowhead Brake / Corkscrew Rifling",
+    "col2": "Tactical Mag / Flared Magwell",
+    "trait1": "Slice / Encore",
+    "trait2": "Hatchling / Surrounded",
+    "masterwork": "Range"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:warlock:divinity",
+   "weapon": "Divinity",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Warlock) sheet: Warlock · Well + Divinity Support",
+   "perks": {},
+   "info": {
+    "Intrinsic": "Judgment",
+    "Use": "Keep the beam on Harrow for the whole window"
+   }
+  },
+  {
+   "id": "harrow-dps:warlock:refurbished-a499",
+   "weapon": "Refurbished A499",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Warlock) sheet: Warlock · Well + Divinity Support",
+   "perks": {
+    "col1": "Arrowhead Brake",
+    "col2": "Flared Magwell",
+    "trait1": "Snapshot Sights / Bewildering Burst",
+    "trait2": "Aggregate Charge / Auto-Loading Holster",
+    "masterwork": "Handling / Reload Speed",
+    "origin": "Air-Cooled Core"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:warlock:alt:qua-nilus-ii",
+   "weapon": "Qua Nilus II",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Warlock) sheet: Warlock · Well + Divinity Support (no-Praxic alt)",
+   "perks": {
+    "col1": "Arrowhead Brake / Corkscrew Rifling",
+    "col2": "Tactical Mag / Flared Magwell",
+    "trait1": "Slice / Encore",
+    "trait2": "Hatchling / Surrounded",
+    "masterwork": "Range"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:warlock:alt:stars-in-shadow",
+   "weapon": "Stars in Shadow",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Warlock) sheet: Warlock · Well + Divinity Support (no-Praxic alt)",
+   "perks": {
+    "col1": "Arrowhead Brake / Corkscrew Rifling",
+    "col2": "Tactical Mag / Flared Magwell",
+    "trait1": "Heal Clip / Rapid Hit",
+    "trait2": "Incandescent",
+    "masterwork": "Stability"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:warlock:alt:truth",
+   "weapon": "Truth",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Warlock) sheet: Warlock · Well + Divinity Support (no-Praxic alt)",
+   "perks": {},
+   "info": {
+    "Intrinsic": "Prototype Trueseeker",
+    "Tip": "Hit all 3 rockets in a mag to buff the next mag"
+   }
+  },
+  {
+   "id": "harrow-dps:hunter:qua-nilus-ii",
+   "weapon": "Qua Nilus II",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Hunter) sheet: Hunter · Celestial Golden Gun",
+   "perks": {
+    "col1": "Arrowhead Brake / Corkscrew Rifling",
+    "col2": "Tactical Mag / Flared Magwell",
+    "trait1": "Slice / Encore",
+    "trait2": "Hatchling / Surrounded",
+    "masterwork": "Range"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:hunter:still-hunt",
+   "weapon": "Still Hunt",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Hunter) sheet: Hunter · Celestial Golden Gun",
+   "perks": {},
+   "info": {
+    "Intrinsic": "Cayde's Retribution",
+    "Use": "Fire its Golden Gun shot right after your super"
+   }
+  },
+  {
+   "id": "harrow-dps:hunter:refurbished-a499",
+   "weapon": "Refurbished A499",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Hunter) sheet: Hunter · Celestial Golden Gun",
+   "perks": {
+    "col1": "Arrowhead Brake",
+    "col2": "Flared Magwell",
+    "trait1": "Snapshot Sights / Bewildering Burst",
+    "trait2": "Aggregate Charge / Auto-Loading Holster",
+    "masterwork": "Handling / Reload Speed",
+    "origin": "Air-Cooled Core"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:hunter:alt:qua-nilus-ii",
+   "weapon": "Qua Nilus II",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Hunter) sheet: Hunter · Celestial Golden Gun (no-Praxic alt)",
+   "perks": {
+    "col1": "Arrowhead Brake / Corkscrew Rifling",
+    "col2": "Tactical Mag / Flared Magwell",
+    "trait1": "Slice / Encore",
+    "trait2": "Hatchling / Surrounded",
+    "masterwork": "Range"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:hunter:alt:stars-in-shadow",
+   "weapon": "Stars in Shadow",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Hunter) sheet: Hunter · Celestial Golden Gun (no-Praxic alt)",
+   "perks": {
+    "col1": "Arrowhead Brake / Corkscrew Rifling",
+    "col2": "Tactical Mag / Flared Magwell",
+    "trait1": "Heal Clip / Rapid Hit",
+    "trait2": "Incandescent",
+    "masterwork": "Stability"
+   },
+   "info": {}
+  },
+  {
+   "id": "harrow-dps:hunter:alt:truth",
+   "weapon": "Truth",
+   "mode": "pve",
+   "file": "src/harrow-dps.html",
+   "context": "Harrow DPS (Hunter) sheet: Hunter · Celestial Golden Gun (no-Praxic alt)",
+   "perks": {},
+   "info": {
+    "Intrinsic": "Prototype Trueseeker",
+    "Tip": "Hit all 3 rockets in a mag to buff the next mag"
+   }
+  },
+  {
    "id": "blueberries:swordbreaker-god-rolls:pve:0",
    "weapon": "Swordbreaker",
    "mode": "pve",
@@ -23538,6 +23750,363 @@
      "info": {
       "Catalyst": "Done (end-of-beam explosion)",
       "Intrinsic": "Ahamkara's Eye"
+     }
+    }
+   ]
+  },
+  {
+   "id": "harrow-dps:titan",
+   "file": "src/harrow-dps.html",
+   "sheet": "Harrow DPS (Titan)",
+   "mode": "pve",
+   "build": "Titan · Arc Thundercrash",
+   "variant": "main",
+   "element": "Arc",
+   "exotic_armor": "Cuirass of the Falling Star",
+   "has_artifact": false,
+   "mods": [
+    [
+     "Helmet",
+     "Super Font, Dynamo, Heavy Ammo Finder"
+    ],
+    [
+     "Arms",
+     "Heavy Handed, Harmonic Loader, Focusing Strike"
+    ],
+    [
+     "Chest",
+     "Concussive Dampener, Melee Damage Resistance"
+    ],
+    [
+     "Legs",
+     "Void Weapon Surge x2, Orbs of Restoration"
+    ],
+    [
+     "Class item",
+     "Reaper, Time Dilation, Powerful Attraction"
+    ]
+   ],
+   "weapons": [
+    {
+     "slot": "Kinetic · Primary",
+     "name": "Qua Nilus II",
+     "type": "Adaptive SMG (Strand)",
+     "perks": {
+      "col1": "Arrowhead Brake / Corkscrew Rifling",
+      "col2": "Tactical Mag / Flared Magwell",
+      "trait1": "Slice / Encore",
+      "trait2": "Hatchling / Surrounded",
+      "masterwork": "Range"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Energy · Special",
+     "name": "Psi Aeterna IV",
+     "type": "Micro-missile pulse (Arc, special ammo)",
+     "perks": {
+      "col1": "Quick Launch / Confined Launch",
+      "col2": "Implosion Rounds / High-Explosive Ordnance",
+      "trait1": "Trickle Charge / Eddy Current",
+      "trait2": "Jolting Feedback / Rolling Storm",
+      "masterwork": "Handling"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Heavy · Exotic",
+     "name": "Truth",
+     "type": "Exotic rocket launcher (Void)",
+     "perks": {},
+     "info": {
+      "Intrinsic": "Prototype Trueseeker",
+      "Tip": "Hit all 3 rockets in a mag to buff the next mag"
+     }
+    }
+   ]
+  },
+  {
+   "id": "harrow-dps:warlock",
+   "file": "src/harrow-dps.html",
+   "sheet": "Harrow DPS (Warlock)",
+   "mode": "pve",
+   "build": "Warlock · Well + Divinity Support",
+   "variant": "main",
+   "element": "Solar",
+   "exotic_armor": "Eunoia",
+   "has_artifact": false,
+   "mods": [
+    [
+     "Helmet",
+     "Harmonic Siphon, Heavy Ammo Finder, Super Font"
+    ],
+    [
+     "Arms",
+     "Grenade Font, Focusing Strike"
+    ],
+    [
+     "Chest",
+     "Concussive Dampener, Melee Damage Resistance"
+    ],
+    [
+     "Legs",
+     "Kinetic Weapon Surge x2, Better Already"
+    ],
+    [
+     "Class item",
+     "Bomber, Powerful Attraction, Reaper"
+    ]
+   ],
+   "weapons": [
+    {
+     "slot": "Kinetic · Primary",
+     "name": "Qua Nilus II",
+     "type": "Adaptive SMG (Strand)",
+     "perks": {
+      "col1": "Arrowhead Brake / Corkscrew Rifling",
+      "col2": "Tactical Mag / Flared Magwell",
+      "trait1": "Slice / Encore",
+      "trait2": "Hatchling / Surrounded",
+      "masterwork": "Range"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Energy · Exotic",
+     "name": "Divinity",
+     "type": "Exotic trace rifle (Arc, special ammo)",
+     "perks": {},
+     "info": {
+      "Intrinsic": "Judgment",
+      "Use": "Keep the beam on Harrow for the whole window"
+     }
+    },
+    {
+     "slot": "Heavy",
+     "name": "Refurbished A499",
+     "type": "Heavy sniper (Kinetic) · Renegades destination",
+     "perks": {
+      "col1": "Arrowhead Brake",
+      "col2": "Flared Magwell",
+      "trait1": "Snapshot Sights / Bewildering Burst",
+      "trait2": "Aggregate Charge / Auto-Loading Holster",
+      "masterwork": "Handling / Reload Speed",
+      "origin": "Air-Cooled Core"
+     },
+     "info": {}
+    }
+   ]
+  },
+  {
+   "id": "harrow-dps:warlock:alt",
+   "file": "src/harrow-dps.html",
+   "sheet": "Harrow DPS (Warlock)",
+   "mode": "pve",
+   "build": "Warlock · Well + Divinity Support",
+   "variant": "alt",
+   "element": "Solar",
+   "exotic_armor": "Eunoia",
+   "has_artifact": false,
+   "mods": [
+    [
+     "Helmet",
+     "Harmonic Siphon, Heavy Ammo Finder, Super Font"
+    ],
+    [
+     "Arms",
+     "Grenade Font, Focusing Strike"
+    ],
+    [
+     "Chest",
+     "Concussive Dampener, Melee Damage Resistance"
+    ],
+    [
+     "Legs",
+     "Kinetic Weapon Surge x2, Better Already"
+    ],
+    [
+     "Class item",
+     "Bomber, Powerful Attraction, Reaper"
+    ]
+   ],
+   "weapons": [
+    {
+     "slot": "Kinetic · Primary",
+     "name": "Qua Nilus II",
+     "type": "Adaptive SMG (Strand)",
+     "perks": {
+      "col1": "Arrowhead Brake / Corkscrew Rifling",
+      "col2": "Tactical Mag / Flared Magwell",
+      "trait1": "Slice / Encore",
+      "trait2": "Hatchling / Surrounded",
+      "masterwork": "Range"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Energy · Primary",
+     "name": "Stars in Shadow",
+     "type": "High-Impact pulse (Solar)",
+     "perks": {
+      "col1": "Arrowhead Brake / Corkscrew Rifling",
+      "col2": "Tactical Mag / Flared Magwell",
+      "trait1": "Heal Clip / Rapid Hit",
+      "trait2": "Incandescent",
+      "masterwork": "Stability"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Heavy · Exotic",
+     "name": "Truth",
+     "type": "Exotic rocket launcher (Void)",
+     "perks": {},
+     "info": {
+      "Intrinsic": "Prototype Trueseeker",
+      "Tip": "Hit all 3 rockets in a mag to buff the next mag"
+     }
+    }
+   ]
+  },
+  {
+   "id": "harrow-dps:hunter",
+   "file": "src/harrow-dps.html",
+   "sheet": "Harrow DPS (Hunter)",
+   "mode": "pve",
+   "build": "Hunter · Celestial Golden Gun",
+   "variant": "main",
+   "element": "Solar",
+   "exotic_armor": "Celestial Nighthawk",
+   "has_artifact": false,
+   "mods": [
+    [
+     "Helmet",
+     "Harmonic Siphon, Hands-On, Heavy Ammo Finder"
+    ],
+    [
+     "Arms",
+     "Heavy Handed, Focusing Strike"
+    ],
+    [
+     "Chest",
+     "Concussive Dampener, Melee Damage Resistance"
+    ],
+    [
+     "Legs",
+     "Solar Holster, Kinetic Weapon Surge, Recuperation"
+    ],
+    [
+     "Class item",
+     "Reaper, Powerful Attraction, Time Dilation"
+    ]
+   ],
+   "weapons": [
+    {
+     "slot": "Kinetic · Primary",
+     "name": "Qua Nilus II",
+     "type": "Adaptive SMG (Strand)",
+     "perks": {
+      "col1": "Arrowhead Brake / Corkscrew Rifling",
+      "col2": "Tactical Mag / Flared Magwell",
+      "trait1": "Slice / Encore",
+      "trait2": "Hatchling / Surrounded",
+      "masterwork": "Range"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Energy · Exotic",
+     "name": "Still Hunt",
+     "type": "Exotic sniper (Solar, special ammo)",
+     "perks": {},
+     "info": {
+      "Intrinsic": "Cayde's Retribution",
+      "Use": "Fire its Golden Gun shot right after your super"
+     }
+    },
+    {
+     "slot": "Heavy",
+     "name": "Refurbished A499",
+     "type": "Heavy sniper (Kinetic) · Renegades destination",
+     "perks": {
+      "col1": "Arrowhead Brake",
+      "col2": "Flared Magwell",
+      "trait1": "Snapshot Sights / Bewildering Burst",
+      "trait2": "Aggregate Charge / Auto-Loading Holster",
+      "masterwork": "Handling / Reload Speed",
+      "origin": "Air-Cooled Core"
+     },
+     "info": {}
+    }
+   ]
+  },
+  {
+   "id": "harrow-dps:hunter:alt",
+   "file": "src/harrow-dps.html",
+   "sheet": "Harrow DPS (Hunter)",
+   "mode": "pve",
+   "build": "Hunter · Celestial Golden Gun",
+   "variant": "alt",
+   "element": "Solar",
+   "exotic_armor": "Celestial Nighthawk",
+   "has_artifact": false,
+   "mods": [
+    [
+     "Helmet",
+     "Harmonic Siphon, Hands-On, Heavy Ammo Finder"
+    ],
+    [
+     "Arms",
+     "Heavy Handed, Focusing Strike"
+    ],
+    [
+     "Chest",
+     "Concussive Dampener, Melee Damage Resistance"
+    ],
+    [
+     "Legs",
+     "Solar Holster, Kinetic Weapon Surge, Recuperation"
+    ],
+    [
+     "Class item",
+     "Reaper, Powerful Attraction, Time Dilation"
+    ]
+   ],
+   "weapons": [
+    {
+     "slot": "Kinetic · Primary",
+     "name": "Qua Nilus II",
+     "type": "Adaptive SMG (Strand)",
+     "perks": {
+      "col1": "Arrowhead Brake / Corkscrew Rifling",
+      "col2": "Tactical Mag / Flared Magwell",
+      "trait1": "Slice / Encore",
+      "trait2": "Hatchling / Surrounded",
+      "masterwork": "Range"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Energy · Primary",
+     "name": "Stars in Shadow",
+     "type": "High-Impact pulse (Solar)",
+     "perks": {
+      "col1": "Arrowhead Brake / Corkscrew Rifling",
+      "col2": "Tactical Mag / Flared Magwell",
+      "trait1": "Heal Clip / Rapid Hit",
+      "trait2": "Incandescent",
+      "masterwork": "Stability"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Heavy · Exotic",
+     "name": "Truth",
+     "type": "Exotic rocket launcher (Void)",
+     "perks": {},
+     "info": {
+      "Intrinsic": "Prototype Trueseeker",
+      "Tip": "Hit all 3 rockets in a mag to buff the next mag"
      }
     }
    ]

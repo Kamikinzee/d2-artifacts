@@ -1,0 +1,234 @@
+<title>Harrow DPS: One Build per Class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a field-manual loadout sheet — mode switch up top, one build per stacked dossier, slots in a dense grid */
+:root{
+  --bg:#eef0f2; --panel:#ffffff; --ink:#15191e; --muted:#5b6470; --line:#d5dae0; --accent:#b8621b;
+  --arc:#2f7fd1; --void:#7b4fc4; --solar:#d4661b; --prism:#c2448f; --stasis:#3a9bb8; --strand:#2f9e6e;
+  --chip:#f2f4f6; --warn:#8a6a12; --warnbg:#fbf3dc;
+  --display:"Saira Condensed","Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101318; --panel:#171b21; --ink:#e7eaee; --muted:#9aa3ae; --line:#2a3039; --accent:#e08a3f;
+  --arc:#5aa3ef; --void:#a481e6; --solar:#f08a3e; --prism:#e46bb2; --stasis:#62bfd9; --strand:#4fc08d;
+  --chip:#1f242c; --warn:#e6c35c; --warnbg:#2a2516; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101318; --panel:#171b21; --ink:#e7eaee; --muted:#9aa3ae; --line:#2a3039; --accent:#e08a3f;
+  --arc:#5aa3ef; --void:#a481e6; --solar:#f08a3e; --prism:#e46bb2; --stasis:#62bfd9; --strand:#4fc08d;
+  --chip:#1f242c; --warn:#e6c35c; --warnbg:#2a2516; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:16px;padding-block:28px 64px}
+header h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,6vw,54px);letter-spacing:.01em;line-height:1;margin:0;text-transform:uppercase;text-wrap:balance}
+header p{color:var(--muted);max-width:68ch;margin:10px 0 0}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:6px}
+.modes{display:flex;gap:8px;margin:24px 0 8px;flex-wrap:wrap}
+.modes button{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 20px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:4px;cursor:pointer}
+.modes button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.modes button:focus-visible,.jump a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.rules{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin:16px 0;color:var(--muted);font-size:14px}
+.rules b{color:var(--ink)}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 20px}
+.jump a{font-family:var(--mono);font-size:12px;color:var(--ink);text-decoration:none;padding:5px 10px;border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+.build{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--el);border-radius:6px;margin:0 0 22px;overflow:hidden}
+.bhead{padding:18px 18px 12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-bottom:1px solid var(--line)}
+.bhead h2{font-family:var(--display);font-weight:700;font-size:30px;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.02em;flex:1 1 300px}
+.tag{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:var(--chip);color:var(--muted)}
+.tag.el{background:var(--el);color:#fff}
+.pitch{padding:12px 18px 0;margin:0;max-width:75ch}
+.src{margin:10px 18px 0;font-size:13px;padding:8px 10px;border-radius:4px;background:var(--chip);color:var(--muted)}
+.src.partial{background:var(--warnbg);color:var(--warn)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0;margin-top:14px;border-top:1px solid var(--line)}
+.sec{padding:14px 18px;border-bottom:1px solid var(--line);min-width:0}
+.grid .sec:nth-child(odd){border-right:1px solid var(--line)}
+@media (max-width:660px){.grid .sec:nth-child(odd){border-right:0}}
+.sec h3{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--el);margin:0 0 8px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;margin:0}
+dt{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:2px}
+dd{margin:0;min-width:0}
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{margin:2px 0}
+.wpn{border:1px solid var(--line);border-radius:4px;padding:10px 12px;margin:0 0 10px}
+.wpn:last-child{margin-bottom:0}
+.wpn .wn{font-weight:600}
+.wpn .ws{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.roll{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.roll span{font-family:var(--mono);font-size:11.5px;background:var(--chip);padding:2px 6px;border-radius:3px}
+.roll span i{font-style:normal;color:var(--muted)}
+.how{padding:14px 18px 18px}
+.how h3{font-family:var(--display);font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--el);margin:0 0 6px}
+.how p{margin:0;max-width:75ch}
+.stat{font-family:var(--mono);font-size:13px}
+footer{color:var(--muted);font-size:13px;margin-top:28px}
+footer a{color:var(--accent)}
+.tips{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;padding:14px 16px;margin:16px 0;font-size:14px}
+.tips h2{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px}
+.tips ul{margin:0;padding-left:18px}
+.tips li{margin:3px 0}
+.tips ol{margin:0;padding-left:20px}
+.tips ol li{margin:5px 0}
+.tips .note{color:var(--muted);font-size:13px;margin:8px 0 0}
+.tips.alt{border-left-color:var(--arc)}
+.clstag{font-family:var(--mono);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Harrow DPS: One Build per Class</h1>
+    <p>A 3-player team (Titan, Warlock, Hunter) for Harrow, the second encounter in Equilibrium. Harrow gives you short damage windows (around 30 seconds each, and about three before you have to wipe). So these builds are about burst: stack buffs and debuffs, then dump supers and heavy fast. The gear is all easy to get: Exotic Kiosk exotics, exotic engram armor, Tenet of Bravery guns, and a Renegades destination heavy.</p>
+    <div class="meta">Sandbox: Monument of Triumph (9.7.0) · Updated Dec 2026 · PvE only · Equilibrium (Renegades dungeon)</div>
+  </header>
+
+  <section class="tips" aria-label="Damage phase plan">
+    <h2>Damage phase plan</h2>
+    <ol>
+      <li><b>Before the shield drops,</b> everyone holds their super and has heavy loaded. Don't burn supers on adds.</li>
+      <li><b>Warlock goes first.</b> Drop Well of Radiance where you'll all stand, then put Divinity on Harrow. Well gives the team Radiant (a weapon damage buff). Divinity weakens Harrow and puts a big crit bubble on his head. The buff and the debuff stack.</li>
+      <li><b>Hunter:</b> fire the one Celestial Golden Gun shot into the bubble, then the Still Hunt Golden Gun shot, then switch to the heavy sniper.</li>
+      <li><b>Titan:</b> Thundercrash from as far away as you can while Radiant and weaken are both up, then get back to the Well and empty Truth.</li>
+      <li><b>Final stand:</b> at the health gate he cuts through the back wall and runs. His shields fail at the far end of the hallway, so chase him and burn him there. If anyone still has a super, save it for this.</li>
+    </ol>
+    <p class="note">The order and the stacking advice are my picks. The 30-second window, the three-window limit and the hallway ending come from the Grindout guide (updated Aug 2026), which your Equilibrium Dungeon Guide doc follows too.</p>
+  </section>
+
+  <section class="tips alt" aria-label="How to get a longer damage phase">
+    <h2>Getting more out of each damage phase</h2>
+    <ul>
+      <li><b>Generator extension (one guide only):</b> The Game Post (Dec 2025) says that when Harrow jumps back up out of a hole, a Taken melee hit strips up to half his shield. Land two of those, then bait him into the wall generator for <b>about 10 extra seconds</b> of damage. It works once per phase, three times per fight. Grindout doesn't mention this, so try it once before you count on it.</li>
+      <li><b>Don't waste windows.</b> Pylons and fuses don't come back once you've used them, so you get about three damage windows per attempt. If you aren't close to the health gate after window two, wipe and reset rather than limp along.</li>
+      <li><b>Stun him when he teleports and charges.</b> When he blinks to someone and glows, interrupt him (stunning him is the encounter's challenge too). A dead Titan or Hunter in a 30-second window is a third of your damage gone.</li>
+      <li><b>Start damage the moment the shield breaks.</b> Have the Well down and Divinity on him in the first 2–3 seconds. Every second spent getting into position is damage you lose.</li>
+      <li><b>Stay out of melee range.</b> He has two Praxic Blades and melee kills you. Thundercrash in, then back off right away. Cuirass's overshield gives you a moment to get out.</li>
+    </ul>
+  </section>
+
+  <div class="rules" id="rules"></div>
+  <nav class="jump" id="jump" aria-label="Jump to build"></nav>
+  <main id="builds"></main>
+
+  <footer>
+    Stats use the Edge of Fate system (Weapons, Health, Class, Grenade, Super, Melee). Every gun, perk, aspect, fragment and mod was checked against Bungie's manifest (Dec 2026).<br>
+    Sources: Grindout Equilibrium guide (updated Aug 4, 2026) ·
+    The Game Post Equilibrium guide (Dec 14, 2025) ·
+    GameRant best boss DPS weapons, Monument of Triumph (Jun 26, 2026) ·
+    GameRant Monument of Triumph Arc Titan guide (Jul 2026) ·
+    Blueberries Warlock builds (Aug 2026) ·
+    Highground Gaming Celestial Nighthawk build (May 2024, old, so its kit was re-checked against the manifest)
+  </footer>
+</div>
+
+<script>
+const MODE = "pve";
+const CLASSES = [{key:"titan",label:"Titan"},{key:"warlock",label:"Warlock"},{key:"hunter",label:"Hunter"}];
+const RULES = {
+ pve: "<b>Rules:</b> each player gets one exotic weapon and one exotic armor piece. Kinetic, Stasis and Strand guns go in the Kinetic slot. Arc, Solar and Void guns go in the Energy slot. Exotics are spread out so nobody needs a second one: Titan runs Truth, Warlock runs Divinity, and Hunter runs Still Hunt. If you don't have Divinity or Still Hunt, each card has a backup loadout that runs Truth instead."
+};
+
+const QUA = {slot:"Kinetic · Primary",name:"Qua Nilus II",type:"Adaptive SMG (Strand)",roll:[["Barrel","Arrowhead Brake / Corkscrew Rifling"],["Mag","Tactical Mag / Flared Magwell"],["Trait 1","Slice / Encore"],["Trait 2","Hatchling / Surrounded"],["MW","Range"]],
+ note:"Fireteam Ops engram at the Tenet of Bravery. Add clear between phases. Hatchling spawns Strand threadlings on kills."};
+const STARS = {slot:"Energy · Primary",name:"Stars in Shadow",type:"High-Impact pulse (Solar)",roll:[["Barrel","Arrowhead Brake / Corkscrew Rifling"],["Mag","Tactical Mag / Flared Magwell"],["Trait 1","Heal Clip / Rapid Hit"],["Trait 2","Incandescent"],["MW","Stability"]],
+ note:"Crucible Ops engram at the Tenet of Bravery. Incandescent spreads scorch on kills, and Heal Clip keeps you alive."};
+const A499 = {slot:"Heavy",name:"Refurbished A499",type:"Heavy sniper (Kinetic) · Renegades destination",roll:[["Barrel","Arrowhead Brake"],["Mag","Flared Magwell"],["Trait 1","Snapshot Sights / Bewildering Burst"],["Trait 2","Aggregate Charge / Auto-Loading Holster"],["MW","Handling / Reload Speed"],["Origin","Air-Cooled Core"]],
+ note:"Drops in the Renegades destination, so anyone running Equilibrium can farm it. The trait roll is from GameRant (Jun 2026). It's hitscan, so it hits Harrow even when he teleports, which rockets can miss. Aim for crits inside the Divinity bubble."};
+const TRUTH = {slot:"Heavy · Exotic",name:"Truth",type:"Exotic rocket launcher (Void)",roll:[["Intrinsic","Prototype Trueseeker"],["Tip","Hit all 3 rockets in a mag to buff the next mag"]],
+ note:"Exotic Kiosk in the Tower, so everyone can grab it. GameRant (Jun 2026) calls it arguably the best exotic rocket for boss damage after its buff. Its catalyst is a random Vanguard or Crucible drop."};
+
+const BUILDS = {
+ titan: [
+  {id:"titan", name:"Titan · Arc Thundercrash", el:"Arc", color:"--arc", exotic:"Cuirass of the Falling Star",
+   pitch:"The burst nuke. Cuirass makes Thundercrash hit far harder, which is exactly what a 30-second window rewards. After the crash, Truth does the rest.",
+   src:{partial:true, text:"The kit, aspects, fragments, set and mods come from the GameRant Monument of Triumph Arc Titan guide (Jul 2026), which is the 'Arc Striker Falling Star' build on your Titan sheet. Swapping the guide's Queenbreaker and heat scout for Truth and Tenet of Bravery guns is my pick, to keep it common gear. So is the Void Surge mod for Truth."},
+   kit:[["Super","Thundercrash"],["Class","Rally Barricade"],["Jump","Catapult Lift"],["Melee","Thunderclap"],["Grenade","Pulse Grenade"]],
+   aspects:["Storm's Keep","Knockout"],
+   fragments:["Spark of Ions","Spark of Discharge","Spark of Frequency","Spark of Resistance"],
+   exoticNote:"Greatly raises Thundercrash impact damage and gives an overshield that lasts longer the farther you fly before you hit. Exotic chest: exotic engrams and Lost Sector exotic rewards.",
+   stats:"Super 150+ > Class > Weapons. Super past 100 adds super damage.",
+   sets:[["Luminopotent",4]],set:"Luminopotent, 4 pieces (guide pick, Portal activities). The jolt and Ionic Trace bonuses feed Storm's Keep between phases. Cuirass takes the chest slot.",
+   weapons:[QUA,
+    {slot:"Energy · Special",name:"Psi Aeterna IV",type:"Micro-missile pulse (Arc, special ammo)",roll:[["Launcher","Quick Launch / Confined Launch"],["Mag","Implosion Rounds / High-Explosive Ordnance"],["Trait 1","Trickle Charge / Eddy Current"],["Trait 2","Jolting Feedback / Rolling Storm"],["MW","Handling"]],
+     note:"Fireteam Ops engram at the Tenet of Bravery. It's an Arc weapon, so kills feed Bolt Charge and Ionic Traces for Storm's Keep."},
+    TRUTH],
+   mods:[["Helmet","Super Font, Dynamo, Heavy Ammo Finder"],["Arms","Heavy Handed, Harmonic Loader, Focusing Strike"],["Chest","Concussive Dampener, Melee Damage Resistance"],["Legs","Void Weapon Surge x2, Orbs of Restoration"],["Class item","Reaper, Time Dilation, Powerful Attraction"]],
+   how:"Between phases, clear with Qua Nilus and Psi Aeterna and let Storm's Keep fire Bolt Charge. When the shield breaks, wait a beat for the Well and the Divinity bubble, then jump high and Thundercrash in from as far away as you can. Back out of his blade range right away and empty Truth from the Well. Super Font and Dynamo help get Thundercrash back for the next window."}
+ ],
+ warlock: [
+  {id:"warlock", name:"Warlock · Well + Divinity Support", el:"Solar", color:"--solar", exotic:"Eunoia",
+   pitch:"The damage multiplier for the whole team. Well of Radiance gives everyone Radiant and keeps you alive in one spot. Divinity weakens Harrow and gives a crit bubble anyone can hit. For a low-damage team, this does more than a third DPS build would.",
+   src:{partial:true, text:"The kit, aspects, fragments, exotic and mods come from the Blueberries Well build (Aug 2026), which is 'Solar Well Swap Eunoia' on your Warlock sheet. Divinity, the A499, the set, and the Kinetic Surge in place of Arc Surge are my picks. GameRant (Jun 2026) lists Divinity as a support pick for its crit bubble."},
+   kit:[["Super","Well of Radiance"],["Class","Phoenix Dive"],["Jump","Burst Glide"],["Melee","Incinerator Snap"],["Grenade","Healing Grenade"]],
+   aspects:["Hellion","Touch of Flame"],
+   fragments:["Ember of Ashes","Ember of Char","Ember of Eruption","Ember of Singeing"],
+   exoticNote:"Eunoia is the guide's grenade-loop pick. It isn't what makes this build work, the Well and Divinity are. If you don't own Eunoia, run any Solar exotic you have.",
+   stats:"Super 100 > Weapons > Grenade > Class. You need Well back for every window.",
+   sets:[["Seventh Seraph",4]],set:"Seventh Seraph, 4 pieces (my pick). Solar ability kills build Warmind Charges, which raise your Weapons stat, and the 4-piece sets off Solar bursts that heal allies.",
+   weapons:[QUA,
+    {slot:"Energy · Exotic",name:"Divinity",type:"Exotic trace rifle (Arc, special ammo)",roll:[["Intrinsic","Judgment"],["Use","Keep the beam on Harrow for the whole window"]],
+     note:"From the Divinity exotic quest (Shadowkeep, part of it runs through Garden of Salvation). Keep firing to hold the bubble and weaken on him. Your own damage is low, and that's fine: the bubble makes everyone else's crits easier."},
+    A499],
+   alt:{note:"No Divinity? Run Truth in the heavy slot and a Solar primary. You lose the weaken, so the Hunter's and Titan's crits matter more.",
+    weapons:[QUA, STARS, TRUTH]},
+   mods:[["Helmet","Harmonic Siphon, Heavy Ammo Finder, Super Font"],["Arms","Grenade Font, Focusing Strike"],["Chest","Concussive Dampener, Melee Damage Resistance"],["Legs","Kinetic Weapon Surge x2, Better Already"],["Class item","Bomber, Powerful Attraction, Reaper"]],
+   how:"Hold Well for the damage window. The second Harrow's shield breaks, drop it where your team will stand (away from his landing spot, because he kills in melee). Then get Divinity on him and keep firing until the window closes. Swap to the A499 only if someone else is also keeping a debuff on him. Between phases, Touch of Flame and the healing grenade keep you going."}
+ ],
+ hunter: [
+  {id:"hunter", name:"Hunter · Celestial Golden Gun", el:"Solar", color:"--solar", exotic:"Celestial Nighthawk",
+   pitch:"Two huge single shots. Celestial turns Golden Gun into one heavy-hitting round, and Still Hunt gives you a second Golden Gun shot of its own. Both land in a few seconds, so this is the best burst for a short window.",
+   src:{partial:true, text:"The kit, aspects and fragments come from the Highground Gaming Celestial Nighthawk build (last updated May 2024, so it's old; I re-checked every piece against the current manifest). The Still Hunt rotation is from the guides found in the Dec 2026 search. The weapons other than Still Hunt, the set, the stats and the mods are my picks."},
+   kit:[["Super","Golden Gun: Marksman"],["Class","Gambler's Dodge"],["Jump","Triple Jump"],["Melee","Knife Trick"],["Grenade","Fusion Grenade"]],
+   aspects:["Knock 'em Down","On Your Mark"],
+   fragments:["Ember of Tempering","Ember of Mercy","Ember of Searing","Ember of Ashes","Ember of Empyrean"],
+   exoticNote:"Golden Gun fires one big shot instead of six, and a kill refunds some super. Exotic helmet: exotic engrams and Lost Sector exotic rewards.",
+   stats:"Super 150+ > Weapons > Class. Super past 100 adds super damage.",
+   sets:[["Smoke Jumper Set",4]],set:"Smoke Jumper, 4 pieces (my pick, Solo and Fireteam Ops). Orb pickups give damage reduction, which helps when Harrow teleports onto you.",
+   weapons:[QUA,
+    {slot:"Energy · Exotic",name:"Still Hunt",type:"Exotic sniper (Solar, special ammo)",roll:[["Intrinsic","Cayde's Retribution"],["Use","Fire its Golden Gun shot right after your super"]],
+     note:"From the Wild Card quest after The Final Shape campaign. Precision hits and orbs charge its own Golden Gun shot. Fire Celestial first, then Still Hunt's shot."},
+    A499],
+   alt:{note:"No Still Hunt? Run Truth for heavy and a Solar primary. Celestial is still your big shot.",
+    weapons:[QUA, STARS, TRUTH]},
+   mods:[["Helmet","Harmonic Siphon, Hands-On, Heavy Ammo Finder"],["Arms","Heavy Handed, Focusing Strike"],["Chest","Concussive Dampener, Melee Damage Resistance"],["Legs","Solar Holster, Kinetic Weapon Surge, Recuperation"],["Class item","Reaper, Powerful Attraction, Time Dilation"]],
+   how:"Charge Still Hunt between phases with precision hits on adds. When the window opens, wait for the Divinity bubble and the Well, then pop Golden Gun and put the one shot into the bubble. Swap to Still Hunt and fire its Golden Gun shot, then finish the window with the A499. Dodge whenever he teleports to you."}
+ ]
+};
+
+const el = (t,c,h)=>{const e=document.createElement(t); if(c) e.className=c; if(h!=null) e.innerHTML=h; return e;};
+const esc = s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const wpn = x=>`
+      <div class="wpn"><div><span class="wn">${esc(x.name)}</span> <span class="ws">${esc(x.slot)} · ${esc(x.type)}</span></div>
+      <div class="roll">${x.roll.map(([k,v])=>`<span><i>${esc(k)}:</i> ${esc(v)}</span>`).join("")}</div>
+      ${(x.alts||[]).map(a=>`<div class="roll" style="margin-top:6px"><span><b>Or ${esc(a.name)}:</b></span>${a.roll.map(([k,v])=>`<span><i>${esc(k)}:</i> ${esc(v)}</span>`).join("")}</div>`).join("")}
+      <div class="ws" style="margin-top:6px">${esc(x.note)}</div></div>`;
+
+function render(){
+  document.getElementById("rules").innerHTML = RULES.pve;
+  const jump = document.getElementById("jump");
+  const main = document.getElementById("builds");
+  CLASSES.forEach(c=>BUILDS[c.key].forEach(b=>{
+    const a=el("a",null,esc(c.label)); a.href="#"+b.id; jump.appendChild(a);
+    const card=el("article","build"); card.id=b.id; card.style.setProperty("--el",`var(${b.color})`);
+    card.innerHTML = `
+      <div class="bhead"><h2>${esc(b.name)}</h2>
+        <span class="tag el">${esc(b.el)}</span><span class="tag">Exotic: ${esc(b.exotic)}</span></div>
+      <p class="pitch">${esc(b.pitch)}</p>
+      <div class="src ${b.src.partial?"partial":""}">${esc(b.src.text)}</div>`;
+    const grid=el("div","grid");
+    grid.appendChild(el("section","sec",`<h3>Subclass kit</h3><dl>${b.kit.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`));
+    grid.appendChild(el("section","sec",`<h3>Aspects &amp; fragments</h3><dl><dt>Aspects</dt><dd>${b.aspects.map(esc).join(" · ")}</dd><dt>Fragments</dt><dd><ul class="plain">${b.fragments.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></dd></dl>`));
+    grid.appendChild(el("section","sec",`<h3>Exotic &amp; stats</h3><dl><dt>Exotic</dt><dd><b>${esc(b.exotic)}</b>: ${esc(b.exoticNote)}</dd><dt>Stats</dt><dd class="stat">${esc(b.stats)}</dd><dt>Set</dt><dd>${esc(b.set)}</dd></dl>`));
+    grid.appendChild(el("section","sec",`<h3>Armor mods</h3><dl>${b.mods.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`));
+    card.appendChild(grid);
+    const w=el("section","sec"); w.style.borderRight="0";
+    w.innerHTML = `<h3>Weapons &amp; rolls</h3>` + b.weapons.map(wpn).join("") +
+      (b.alt ? `<h3 style="margin-top:14px">Backup loadout</h3><p class="ws">${esc(b.alt.note)}</p>` + b.alt.weapons.map(wpn).join("") : "");
+    card.appendChild(w);
+    card.appendChild(el("div","how",`<h3>How it plays</h3><p>${esc(b.how)}</p>`));
+    main.appendChild(card);
+  }));
+}
+render();
+const h=location.hash.replace("#","");
+if(h && document.getElementById(h)) document.getElementById(h).scrollIntoView();
+</script>

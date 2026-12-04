@@ -8,7 +8,7 @@ const vm = require('vm');
 const html = fs.readFileSync(process.argv[2], 'utf8');
 const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 const NAMES = ['TYPES', 'TRIALS', 'IRONBANNER', 'RENEGADES', 'DUNGEONS', 'POOLS', 'IBPOOLS', 'RPOOLS', 'DPOOLS',
-  'TSLOTS', 'SLOTS', 'BUILDS', 'CLASSES', 'SHARED_PVP_WEAPONS', 'W', 'NOTES'];
+  'TSLOTS', 'SLOTS', 'BUILDS', 'CLASSES', 'MODE', 'SHARED_PVP_WEAPONS', 'W', 'NOTES'];
 
 const out = {};
 for (const src of scripts) {

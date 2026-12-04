@@ -1,9 +1,9 @@
-_Manifest 245114.26.10.13.2000-1-bnet.66137, 2026-11-27_
+_Manifest 245114.26.10.13.2000-1-bnet.66137, 2026-12-04_
 
 # Validation report
 
-Rolls: 1136 PASS, 0 PARTIAL, 0 FAIL, 37 SKIP  
-Loadouts: 51 PASS, 0 FAIL
+Rolls: 1146 PASS, 0 PARTIAL, 0 FAIL, 42 SKIP  
+Loadouts: 56 PASS, 0 FAIL
 
 PARTIAL = some ' / ' alternates are invalid; only the valid combinations are wishlisted.
 
@@ -144,6 +144,7 @@ PARTIAL = some ' / ' alternates are invalid; only the valid combinations are wis
 - Delicate Tomb: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - Deterministic Chaos: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - Devil's Ruin: No perk columns listed (exotic/fixed roll) — nothing to wishlist
+- Divinity: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - Duality: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - Gjallarhorn: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - Khvostov 7G-0X: No perk columns listed (exotic/fixed roll) — nothing to wishlist
@@ -153,7 +154,9 @@ PARTIAL = some ' / ' alternates are invalid; only the valid combinations are wis
 - Legendary Solar primary: 'Legendary Solar primary' is a placeholder, not a specific weapon
 - One Thousand Voices: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - Praxic Blade: No perk columns listed (exotic/fixed roll) — nothing to wishlist
+- Still Hunt: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - The Navigator: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - The Queenbreaker: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - Tractor Cannon: No perk columns listed (exotic/fixed roll) — nothing to wishlist
+- Truth: No perk columns listed (exotic/fixed roll) — nothing to wishlist
 - Turncoat: No perk columns listed (exotic/fixed roll) — nothing to wishlist

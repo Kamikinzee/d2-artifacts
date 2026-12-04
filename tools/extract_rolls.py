@@ -27,6 +27,7 @@ SHEETS = {
     "hunter-loadout.html": "Hunter",
     "trials-loadout.html": "Trials",
     "hunter-starter.html": "Hunter Starter",
+    "harrow-dps.html": "Harrow DPS",
 }
 ROLL_KEYS = {
     "barrel": "col1", "blade": "col1", "bowstring": "col1", "launcher": "col1", "launcher barrel": "col1",
@@ -81,8 +82,9 @@ def extract_sheets(rolls: list, loadouts: list) -> None:
     for fname, sheet in SHEETS.items():
         data = page_data(SRC / fname)
         shared = data.get("SHARED_PVP_WEAPONS")
-        if sheet == "Trials":
-            groups = [(c["key"], "pvp", f"Trials ({c['label']})") for c in data.get("CLASSES", [])]
+        if data.get("CLASSES"):  # multi-class sheet (Trials, Harrow DPS): BUILDS keyed by class
+            mode0 = data.get("MODE", "pvp")
+            groups = [(c["key"], mode0, f"{sheet} ({c['label']})") for c in data["CLASSES"]]
         else:
             groups = [(m, m, sheet) for m in ("pvp", "pve")]
         for bkey, mode, label in groups:

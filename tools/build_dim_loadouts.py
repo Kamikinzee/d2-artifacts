@@ -353,8 +353,9 @@ class Gen:
         for fname, sheet in SHEETS.items():
             data = page_data(SRC / fname)
             shared = data.get("SHARED_PVP_WEAPONS")
-            if sheet == "Trials":
-                groups = [(c["key"], "pvp", f"Trials {c['label']}", c["key"]) for c in data.get("CLASSES", [])]
+            if data.get("CLASSES"):  # multi-class sheet: BUILDS keyed by class
+                mode0 = data.get("MODE", "pvp")
+                groups = [(c["key"], mode0, f"{sheet} {c['label']}", c["key"]) for c in data["CLASSES"]]
             else:
                 cls = sheet.split()[0].lower()
                 groups = [(m, m, sheet, cls) for m in ("pvp", "pve")]

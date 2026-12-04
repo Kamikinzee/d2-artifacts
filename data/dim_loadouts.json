@@ -4302,5 +4302,433 @@
    "assumeArmorMasterwork": 3
   },
   "notes": "Hunter's top-ranked PvE build. Your melee lunges forward and chains lightning, dodging gives it back, and Gifted Conviction makes you tanky while you do it. Press melee, press dodge, repeat.\nStats: Melee > Class > Health > Super\nArmor set: 2x Smoke Jumper Set (Ride Together, Die Together) + 2x Bushido (Iaido)\nWeapons:\n- Energy · Special: Psi Aeterna IV (Quick Launch / Confined Launch, Implosion Rounds / High-Explosive Ordnance, Trickle Charge / Eddy Current, Jolting Feedback / Rolling Storm, Handling)\n- Kinetic · Primary: Qua Nilus II (Arrowhead Brake / Corkscrew Rifling, Tactical Mag / Flared Magwell, Slice / Encore, Hatchling / Surrounded, Range)\n- Heavy · Exotic: One Thousand Voices\nRun up to a group and melee: Tempest Strike lunges and sends lightning through them. Dodge right away to get your melee back, then do it again. Against anything tough, shoot it with Psi Aeterna to jolt it. At a boss, swap to One Thousand Voices.\n#spinz #hunterstarter #pve"
+ },
+ {
+  "id": "spinz-harrow-dps-titan-pve-titan",
+  "name": "Harrow DPS Titan PVE · Titan · Arc Thundercrash",
+  "classType": 0,
+  "clearSpace": false,
+  "equipped": [
+   {
+    "id": "0",
+    "hash": 2932390016,
+    "socketOverrides": {
+     "2": 119041298,
+     "0": 489583097,
+     "1": 1698387812,
+     "3": 2708585279,
+     "4": 1713935764,
+     "5": 1656549675,
+     "6": 1656549674,
+     "7": 1727069363,
+     "8": 1727069362,
+     "9": 1727069361,
+     "10": 1727069366
+    }
+   },
+   {
+    "id": "0",
+    "hash": 190747610
+   },
+   {
+    "id": "0",
+    "hash": 135971347
+   },
+   {
+    "id": "0",
+    "hash": 1201830623
+   },
+   {
+    "id": "0",
+    "hash": 2321120637
+   }
+  ],
+  "unequipped": [],
+  "parameters": {
+   "exoticArmorHash": 2321120637,
+   "setBonuses": {
+    "499993704": 4
+   },
+   "mods": [
+    1130820873,
+    2414626352,
+    554409585,
+    2447449706,
+    2657604783,
+    3685945823,
+    3719981603,
+    1763668984,
+    3467460423,
+    3467460423,
+    1039115606,
+    40751621,
+    1755737153,
+    11126525
+   ],
+   "statConstraints": [
+    {
+     "statHash": 144602215
+    },
+    {
+     "statHash": 1943323491
+    },
+    {
+     "statHash": 2996146975
+    },
+    {
+     "statHash": 392767087
+    },
+    {
+     "statHash": 1735777505
+    },
+    {
+     "statHash": 4244567218
+    }
+   ],
+   "assumeArmorMasterwork": 3
+  },
+  "notes": "The burst nuke. Cuirass makes Thundercrash hit far harder, which is exactly what a 30-second window rewards. After the crash, Truth does the rest.\nStats: Super 150+ > Class > Weapons. Super past 100 adds super damage.\nArmor set: 4x Luminopotent (Ionic Overclock, Shock and Clear)\nWeapons:\n- Kinetic · Primary: Qua Nilus II (Arrowhead Brake / Corkscrew Rifling, Tactical Mag / Flared Magwell, Slice / Encore, Hatchling / Surrounded, Range)\n- Energy · Special: Psi Aeterna IV (Quick Launch / Confined Launch, Implosion Rounds / High-Explosive Ordnance, Trickle Charge / Eddy Current, Jolting Feedback / Rolling Storm, Handling)\n- Heavy · Exotic: Truth\nBetween phases, clear with Qua Nilus and Psi Aeterna and let Storm's Keep fire Bolt Charge. When the shield breaks, wait a beat for the Well and the Divinity bubble, then jump high and Thundercrash in from as far away as you can. Back out of his blade range right away and empty Truth from the Well. Super Font and Dynamo help get Thundercrash back for the next window.\n#spinz #harrowdpstitan #pve"
+ },
+ {
+  "id": "spinz-harrow-dps-warlock-pve-warlock",
+  "name": "Harrow DPS Warlock PVE · Warlock · Well + Divinity Support",
+  "classType": 2,
+  "clearSpace": false,
+  "equipped": [
+   {
+    "id": "0",
+    "hash": 3941205951,
+    "socketOverrides": {
+     "2": 2274196887,
+     "0": 2979486801,
+     "1": 3686638442,
+     "3": 1470370538,
+     "4": 1841016428,
+     "5": 83039192,
+     "6": 83039193,
+     "7": 1051276349,
+     "8": 362132291,
+     "9": 1051276348,
+     "10": 362132293
+    }
+   },
+   {
+    "id": "0",
+    "hash": 190747610
+   },
+   {
+    "id": "0",
+    "hash": 4103414242
+   },
+   {
+    "id": "0",
+    "hash": 593808239
+   },
+   {
+    "id": "0",
+    "hash": 3481695565
+   }
+  ],
+  "unequipped": [],
+  "parameters": {
+   "exoticArmorHash": 3481695565,
+   "setBonuses": {
+    "222121557": 4
+   },
+   "mods": [
+    3832366019,
+    554409585,
+    1130820873,
+    1781551382,
+    3685945823,
+    3719981603,
+    1763668984,
+    14520248,
+    14520248,
+    2194294579,
+    4188291233,
+    11126525,
+    40751621
+   ],
+   "statConstraints": [
+    {
+     "statHash": 144602215
+    },
+    {
+     "statHash": 2996146975
+    },
+    {
+     "statHash": 1735777505
+    },
+    {
+     "statHash": 1943323491
+    },
+    {
+     "statHash": 392767087
+    },
+    {
+     "statHash": 4244567218
+    }
+   ],
+   "assumeArmorMasterwork": 3
+  },
+  "notes": "The damage multiplier for the whole team. Well of Radiance gives everyone Radiant and keeps you alive in one spot. Divinity weakens Harrow and gives a crit bubble anyone can hit. For a low-damage team, this does more than a third DPS build would.\nStats: Super 100 > Weapons > Grenade > Class. You need Well back for every window.\nArmor set: 4x Seventh Seraph (Rasputin's Wrath, Rasputin's Reprisal)\nWeapons:\n- Kinetic · Primary: Qua Nilus II (Arrowhead Brake / Corkscrew Rifling, Tactical Mag / Flared Magwell, Slice / Encore, Hatchling / Surrounded, Range)\n- Energy · Exotic: Divinity\n- Heavy: Refurbished A499 (Arrowhead Brake, Flared Magwell, Snapshot Sights / Bewildering Burst, Aggregate Charge / Auto-Loading Holster, Handling / Reload Speed)\nHold Well for the damage window. The second Harrow's shield breaks, drop it where your team will stand (away from his landing spot, because he kills in melee). Then get Divinity on him and keep firing until the window closes. Swap to the A499 only if someone else is also keeping a debuff on him. Between phases, Touch of Flame and the healing grenade keep you going.\n#spinz #harrowdpswarlock #pve"
+ },
+ {
+  "id": "spinz-harrow-dps-warlock-pve-warlock-alt",
+  "name": "Harrow DPS Warlock PVE · Warlock · Well + Divinity Support (alt)",
+  "classType": 2,
+  "clearSpace": false,
+  "equipped": [
+   {
+    "id": "0",
+    "hash": 3941205951,
+    "socketOverrides": {
+     "2": 2274196887,
+     "0": 2979486801,
+     "1": 3686638442,
+     "3": 1470370538,
+     "4": 1841016428,
+     "5": 83039192,
+     "6": 83039193,
+     "7": 1051276349,
+     "8": 362132291,
+     "9": 1051276348,
+     "10": 362132293
+    }
+   },
+   {
+    "id": "0",
+    "hash": 190747610
+   },
+   {
+    "id": "0",
+    "hash": 3602242905
+   },
+   {
+    "id": "0",
+    "hash": 1201830623
+   },
+   {
+    "id": "0",
+    "hash": 3481695565
+   }
+  ],
+  "unequipped": [],
+  "parameters": {
+   "exoticArmorHash": 3481695565,
+   "setBonuses": {
+    "222121557": 4
+   },
+   "mods": [
+    3832366019,
+    554409585,
+    1130820873,
+    1781551382,
+    3685945823,
+    3719981603,
+    1763668984,
+    14520248,
+    14520248,
+    2194294579,
+    4188291233,
+    11126525,
+    40751621
+   ],
+   "statConstraints": [
+    {
+     "statHash": 144602215
+    },
+    {
+     "statHash": 2996146975
+    },
+    {
+     "statHash": 1735777505
+    },
+    {
+     "statHash": 1943323491
+    },
+    {
+     "statHash": 392767087
+    },
+    {
+     "statHash": 4244567218
+    }
+   ],
+   "assumeArmorMasterwork": 3
+  },
+  "notes": "The damage multiplier for the whole team. Well of Radiance gives everyone Radiant and keeps you alive in one spot. Divinity weakens Harrow and gives a crit bubble anyone can hit. For a low-damage team, this does more than a third DPS build would.\nStats: Super 100 > Weapons > Grenade > Class. You need Well back for every window.\nArmor set: 4x Seventh Seraph (Rasputin's Wrath, Rasputin's Reprisal)\nWeapons:\n- Kinetic · Primary: Qua Nilus II (Arrowhead Brake / Corkscrew Rifling, Tactical Mag / Flared Magwell, Slice / Encore, Hatchling / Surrounded, Range)\n- Energy · Primary: Stars in Shadow (Arrowhead Brake / Corkscrew Rifling, Tactical Mag / Flared Magwell, Heal Clip / Rapid Hit, Incandescent, Stability)\n- Heavy · Exotic: Truth\nHold Well for the damage window. The second Harrow's shield breaks, drop it where your team will stand (away from his landing spot, because he kills in melee). Then get Divinity on him and keep firing until the window closes. Swap to the A499 only if someone else is also keeping a debuff on him. Between phases, Touch of Flame and the healing grenade keep you going.\n#spinz #harrowdpswarlock #pve"
+ },
+ {
+  "id": "spinz-harrow-dps-hunter-pve-hunter",
+  "name": "Harrow DPS Hunter PVE · Hunter · Celestial Golden Gun",
+  "classType": 1,
+  "clearSpace": false,
+  "equipped": [
+   {
+    "id": "0",
+    "hash": 2240888816,
+    "socketOverrides": {
+     "2": 375052468,
+     "0": 3636300855,
+     "1": 1128768652,
+     "3": 4016776972,
+     "4": 1013086087,
+     "5": 3066103998,
+     "6": 3066103999,
+     "7": 362132290,
+     "8": 4180586737,
+     "9": 1051276351,
+     "10": 1051276349,
+     "11": 362132294
+    }
+   },
+   {
+    "id": "0",
+    "hash": 190747610
+   },
+   {
+    "id": "0",
+    "hash": 2905188646
+   },
+   {
+    "id": "0",
+    "hash": 593808239
+   },
+   {
+    "id": "0",
+    "hash": 1667080810
+   }
+  ],
+  "unequipped": [],
+  "parameters": {
+   "exoticArmorHash": 1667080810,
+   "setBonuses": {
+    "2751989785": 4
+   },
+   "mods": [
+    3832366019,
+    3938489430,
+    554409585,
+    2447449706,
+    3685945823,
+    3719981603,
+    1763668984,
+    3775916472,
+    14520248,
+    4087056174,
+    40751621,
+    11126525,
+    1755737153
+   ],
+   "statConstraints": [
+    {
+     "statHash": 144602215
+    },
+    {
+     "statHash": 2996146975
+    },
+    {
+     "statHash": 1943323491
+    },
+    {
+     "statHash": 392767087
+    },
+    {
+     "statHash": 1735777505
+    },
+    {
+     "statHash": 4244567218
+    }
+   ],
+   "assumeArmorMasterwork": 3
+  },
+  "notes": "Two huge single shots. Celestial turns Golden Gun into one heavy-hitting round, and Still Hunt gives you a second Golden Gun shot of its own. Both land in a few seconds, so this is the best burst for a short window.\nStats: Super 150+ > Weapons > Class. Super past 100 adds super damage.\nArmor set: 4x Smoke Jumper Set (Ride Together, Die Together, Too Old for This)\nWeapons:\n- Kinetic · Primary: Qua Nilus II (Arrowhead Brake / Corkscrew Rifling, Tactical Mag / Flared Magwell, Slice / Encore, Hatchling / Surrounded, Range)\n- Energy · Exotic: Still Hunt\n- Heavy: Refurbished A499 (Arrowhead Brake, Flared Magwell, Snapshot Sights / Bewildering Burst, Aggregate Charge / Auto-Loading Holster, Handling / Reload Speed)\nCharge Still Hunt between phases with precision hits on adds. When the window opens, wait for the Divinity bubble and the Well, then pop Golden Gun and put the one shot into the bubble. Swap to Still Hunt and fire its Golden Gun shot, then finish the window with the A499. Dodge whenever he teleports to you.\n#spinz #harrowdpshunter #pve"
+ },
+ {
+  "id": "spinz-harrow-dps-hunter-pve-hunter-alt",
+  "name": "Harrow DPS Hunter PVE · Hunter · Celestial Golden Gun (alt)",
+  "classType": 1,
+  "clearSpace": false,
+  "equipped": [
+   {
+    "id": "0",
+    "hash": 2240888816,
+    "socketOverrides": {
+     "2": 375052468,
+     "0": 3636300855,
+     "1": 1128768652,
+     "3": 4016776972,
+     "4": 1013086087,
+     "5": 3066103998,
+     "6": 3066103999,
+     "7": 362132290,
+     "8": 4180586737,
+     "9": 1051276351,
+     "10": 1051276349,
+     "11": 362132294
+    }
+   },
+   {
+    "id": "0",
+    "hash": 190747610
+   },
+   {
+    "id": "0",
+    "hash": 3602242905
+   },
+   {
+    "id": "0",
+    "hash": 1201830623
+   },
+   {
+    "id": "0",
+    "hash": 1667080810
+   }
+  ],
+  "unequipped": [],
+  "parameters": {
+   "exoticArmorHash": 1667080810,
+   "setBonuses": {
+    "2751989785": 4
+   },
+   "mods": [
+    3832366019,
+    3938489430,
+    554409585,
+    2447449706,
+    3685945823,
+    3719981603,
+    1763668984,
+    3775916472,
+    14520248,
+    4087056174,
+    40751621,
+    11126525,
+    1755737153
+   ],
+   "statConstraints": [
+    {
+     "statHash": 144602215
+    },
+    {
+     "statHash": 2996146975
+    },
+    {
+     "statHash": 1943323491
+    },
+    {
+     "statHash": 392767087
+    },
+    {
+     "statHash": 1735777505
+    },
+    {
+     "statHash": 4244567218
+    }
+   ],
+   "assumeArmorMasterwork": 3
+  },
+  "notes": "Two huge single shots. Celestial turns Golden Gun into one heavy-hitting round, and Still Hunt gives you a second Golden Gun shot of its own. Both land in a few seconds, so this is the best burst for a short window.\nStats: Super 150+ > Weapons > Class. Super past 100 adds super damage.\nArmor set: 4x Smoke Jumper Set (Ride Together, Die Together, Too Old for This)\nWeapons:\n- Kinetic · Primary: Qua Nilus II (Arrowhead Brake / Corkscrew Rifling, Tactical Mag / Flared Magwell, Slice / Encore, Hatchling / Surrounded, Range)\n- Energy · Primary: Stars in Shadow (Arrowhead Brake / Corkscrew Rifling, Tactical Mag / Flared Magwell, Heal Clip / Rapid Hit, Incandescent, Stability)\n- Heavy · Exotic: Truth\nCharge Still Hunt between phases with precision hits on adds. When the window opens, wait for the Divinity bubble and the Well, then pop Golden Gun and put the one shot into the bubble. Swap to Still Hunt and fire its Golden Gun shot, then finish the window with the A499. Dodge whenever he teleports to you.\n#spinz #harrowdpshunter #pve"
  }
 ]
