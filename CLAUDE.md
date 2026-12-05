@@ -17,6 +17,7 @@ This repo holds the source for Spinz's Destiny 2 reference pages, which are publ
 | src/hunter-loadout.html | https://claude.ai/artifact/ELj9R2Z2A6oUKxkrzw4MeX |
 | src/hunter-starter.html (Spinz's friend: newer player, PvE, has One Thousand Voices, no dungeon-key gear) | https://claude.ai/artifact/DmNBdf1vH7ycCfXeYmM8GG |
 | src/harrow-dps.html (Equilibrium Harrow team page: one PvE build per class, uses `CLASSES` + `MODE:"pve"`, published as a full doc with its own doctype shell from .cache/preview/harrow.html) | https://claude.ai/artifact/Si2vqnAvkPoWA3vuYbKRoZ |
+| Titan Stat Match & Farm List (no src file: it holds DIM instance ids, so its source stays in .cache/preview/titan-stat-farm.html, out of git) | https://claude.ai/artifact/D9A51iCjub25yd9XwxxExZ |
 | src/weapons-breakpoints.html (full document with its own doctype, published as index.html) | https://claude.ai/artifact/ABGPqnRB6VN4LoU7wZN4Tz |
 
 To publish, use the Artifact tool with `file_path` set to the src file and `url` set to the URL above. If the live version might have changed, run Artifact `read` on the URL first and merge.
@@ -85,6 +86,7 @@ The full cross-game artifact index lives in the GAMING claude.ai project, in the
 - **Trials and Competitive** turn artifact perks off.
 - **Exotic class item perks** (Stoicism and the like) only work on Prismatic.
 - **Stats** use Edge of Fate armor 3.0: Health, Weapons, Class, Grenade, Super, Melee. Values above 100 give bonus effects.
+  - The in-game character screen lists them top to bottom as **Health, Melee, Grenade, Super, Class, Weapons**. Read screenshots in that order.
 - **Dungeon guns** were reissued in 9.7.0 with new perk pools, and many guides still list the old ones. Check the Bungie manifest (`bungie.net/Platform/Destiny2/Manifest`), because light.gg blocks automated fetches.
 
 ## Accuracy
