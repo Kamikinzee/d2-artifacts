@@ -4388,6 +4388,53 @@
    "info": {}
   },
   {
+   "id": "titan:peacekeepers:multimach-ccx",
+   "weapon": "Multimach CCX",
+   "mode": "pvp",
+   "file": "src/titan-loadout.html",
+   "context": "Titan sheet: Arc Peacekeepers SMG Slider",
+   "perks": {
+    "col1": "Hammer-Forged Rifling / Smallbore",
+    "col2": "Accurized Rounds / Steady Rounds",
+    "trait1": "Rangefinder / Dynamic Sway Reduction",
+    "trait2": "Kill Clip / Target Lock",
+    "masterwork": "Range",
+    "origin": "Skulking Wolf"
+   },
+   "info": {}
+  },
+  {
+   "id": "titan:peacekeepers:felwinter-s-lie",
+   "weapon": "Felwinter's Lie",
+   "mode": "pvp",
+   "file": "src/titan-loadout.html",
+   "context": "Titan sheet: Arc Peacekeepers SMG Slider",
+   "perks": {
+    "col1": "Smallbore / Rifled Barrel",
+    "col2": "Accurized Rounds",
+    "trait1": "Slideshot",
+    "trait2": "Iron Reach / Opening Shot",
+    "masterwork": "Range",
+    "origin": "Skulking Wolf"
+   },
+   "info": {}
+  },
+  {
+   "id": "titan:peacekeepers:21-delirium",
+   "weapon": "21% Delirium",
+   "mode": "pvp",
+   "file": "src/titan-loadout.html",
+   "context": "Titan sheet: Arc Peacekeepers SMG Slider",
+   "perks": {
+    "col1": "Corkscrew Rifling / Hammer-Forged Rifling",
+    "col2": "Extended Mag",
+    "trait1": "Overflow",
+    "trait2": "Killing Tally",
+    "origin": "Gun and Run"
+   },
+   "info": {}
+  },
+  {
    "id": "titan:striker:ace-of-spades",
    "weapon": "Ace of Spades",
    "mode": "pvp",
@@ -19932,6 +19979,82 @@
   }
  ],
  "loadouts": [
+  {
+   "id": "titan:peacekeepers",
+   "file": "src/titan-loadout.html",
+   "sheet": "Titan",
+   "mode": "pvp",
+   "build": "Arc Peacekeepers SMG Slider",
+   "variant": "main",
+   "element": "Arc",
+   "exotic_armor": "Peacekeepers",
+   "has_artifact": false,
+   "mods": [
+    [
+     "Helmet",
+     "Kinetic Targeting, Solar Targeting, Weapons stat mod"
+    ],
+    [
+     "Arms",
+     "Kinetic Dexterity, Solar Dexterity, Weapons stat mod"
+    ],
+    [
+     "Chest",
+     "Unflinching Kinetic Aim, Unflinching Solar Aim, Weapons stat mod"
+    ],
+    [
+     "Legs",
+     "Recuperation, Better Already, Weapons stat mod"
+    ],
+    [
+     "Class item",
+     "Outreach, Distribution, Weapons stat mod"
+    ]
+   ],
+   "weapons": [
+    {
+     "slot": "Kinetic",
+     "name": "Multimach CCX",
+     "type": "Lightweight SMG",
+     "perks": {
+      "col1": "Hammer-Forged Rifling / Smallbore",
+      "col2": "Accurized Rounds / Steady Rounds",
+      "trait1": "Rangefinder / Dynamic Sway Reduction",
+      "trait2": "Kill Clip / Target Lock",
+      "masterwork": "Range",
+      "origin": "Skulking Wolf"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Energy",
+     "name": "Felwinter's Lie",
+     "type": "Shotgun (Solar)",
+     "perks": {
+      "col1": "Smallbore / Rifled Barrel",
+      "col2": "Accurized Rounds",
+      "trait1": "Slideshot",
+      "trait2": "Iron Reach / Opening Shot",
+      "masterwork": "Range",
+      "origin": "Skulking Wolf"
+     },
+     "info": {}
+    },
+    {
+     "slot": "Heavy",
+     "name": "21% Delirium",
+     "type": "Rapid-Fire machine gun (Arc)",
+     "perks": {
+      "col1": "Corkscrew Rifling / Hammer-Forged Rifling",
+      "col2": "Extended Mag",
+      "trait1": "Overflow",
+      "trait2": "Killing Tally",
+      "origin": "Gun and Run"
+     },
+     "info": {}
+    }
+   ]
+  },
   {
    "id": "titan:striker",
    "file": "src/titan-loadout.html",

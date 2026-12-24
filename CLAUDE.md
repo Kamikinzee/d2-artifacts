@@ -95,6 +95,8 @@ The full cross-game artifact index lives in the GAMING claude.ai project, in the
 - Heat weapons (Voltaic Shade, High Tyrant, Zealous Ideal) are not meta. Bitter End is the exception.
 
 ## Open items
+- **The live Titan sheet is ahead of `src/titan-loadout.html`:** four Praxic Vestment builds (one PvP, three PvE) exist only on the artifact. Don't republish the whole file until they're merged into src; use `edit_version` for changes. They still use old mod names and aren't manifest-validated.
+- `src/weapons-breakpoints.html` still lists the Lightweight pulse breakpoint at 187, but Update 9.7.0 cut their damage (31.5 to 30.1 crit), so it no longer holds.
 - Swap the heat primaries on the sheets. Spinz was offered this but hasn't confirmed:
   - Voltaic Shade → Prosecutor
   - High Tyrant → Gnawing Hunger

@@ -1,9 +1,9 @@
-_Manifest 245114.26.10.13.2000-1-bnet.66137, 2026-12-04_
+_Manifest 245114.26.10.13.2000-1-bnet.66137, 2026-12-24_
 
 # Validation report
 
-Rolls: 1146 PASS, 0 PARTIAL, 0 FAIL, 42 SKIP  
-Loadouts: 56 PASS, 0 FAIL
+Rolls: 1149 PASS, 0 PARTIAL, 0 FAIL, 42 SKIP  
+Loadouts: 57 PASS, 0 FAIL
 
 PARTIAL = some ' / ' alternates are invalid; only the valid combinations are wishlisted.
 

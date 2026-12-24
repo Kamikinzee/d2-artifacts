@@ -1,5 +1,92 @@
 [
  {
+  "id": "spinz-titan-pvp-peacekeepers",
+  "name": "Titan PVP · Arc Peacekeepers SMG Slider",
+  "classType": 0,
+  "clearSpace": false,
+  "equipped": [
+   {
+    "id": "0",
+    "hash": 2932390016,
+    "socketOverrides": {
+     "2": 119041298,
+     "0": 489583098,
+     "1": 1698387812,
+     "3": 2708585277,
+     "4": 1713935764,
+     "5": 1656549674,
+     "6": 1656549673,
+     "7": 3277705907,
+     "8": 1727069366,
+     "9": 3478354817,
+     "10": 1727069375
+    }
+   },
+   {
+    "id": "0",
+    "hash": 3026836571
+   },
+   {
+    "id": "0",
+    "hash": 218787950
+   },
+   {
+    "id": "0",
+    "hash": 3001598094
+   },
+   {
+    "id": "0",
+    "hash": 3790373075
+   }
+  ],
+  "unequipped": [],
+  "parameters": {
+   "exoticArmorHash": 3790373075,
+   "setBonuses": {
+    "50540439": 4
+   },
+   "mods": [
+    2467203039,
+    2719698929,
+    4183296050,
+    2076329105,
+    3067648983,
+    4183296050,
+    1262438062,
+    1553790504,
+    4183296050,
+    4087056174,
+    2194294579,
+    4183296050,
+    4160037471,
+    4039026690,
+    4183296050
+   ],
+   "statConstraints": [
+    {
+     "statHash": 2996146975
+    },
+    {
+     "statHash": 392767087
+    },
+    {
+     "statHash": 4244567218
+    },
+    {
+     "statHash": 1943323491
+    },
+    {
+     "statHash": 1735777505
+    },
+    {
+     "statHash": 144602215
+    }
+   ],
+   "assumeArmorMasterwork": 3
+  },
+  "notes": "A 190 Weapons build with a real payoff. At 186 Weapons, a Lightweight SMG kills in 0.67s instead of 0.73s if every bullet is a crit. Peacekeepers reload the SMG when it's stowed and ready it instantly, and Triumphal Anthem gives damage resistance while you slide.\nStats: Weapons (190) > Health > Melee\nArmor set: 4x Triumphal Anthem (Scoot to Loot, Shoot to Scoot)\nWeapons:\n- Kinetic: Multimach CCX (Hammer-Forged Rifling / Smallbore, Accurized Rounds / Steady Rounds, Rangefinder / Dynamic Sway Reduction, Kill Clip / Target Lock, Range)\n- Energy: Felwinter's Lie (Smallbore / Rifled Barrel, Accurized Rounds, Slideshot, Iron Reach / Opening Shot, Range)\n- Heavy: 21% Delirium (Corkscrew Rifling / Hammer-Forged Rifling, Extended Mag, Overflow, Killing Tally)\nFight inside SMG range. With full class energy, sprint at people so Juggernaut's front shield soaks the first shots, then slide into the gunfight for the Triumphal Anthem damage resistance. Aim for the head, because the faster kill needs all crits. If someone is right on top of you, slide with Felwinter's, then swap back to the SMG. Once you break a shield, Knockout boosts your melee, so finish with a punch. Skip long lanes: at range this build loses to pulses and hand cannons.\n#spinz #titan #pvp"
+ },
+ {
   "id": "spinz-titan-pvp-striker",
   "name": "Titan PVP · Arc Striker Duelist",
   "classType": 0,

@@ -69,8 +69,8 @@ footer a{color:var(--accent)}
 <div class="wrap">
   <header>
     <h1>Titan Loadout Sheet</h1>
-    <p>Ten full Titan builds, four for Crucible and Trials (including an all-automatic-weapons setup) and six for raids and endgame PvE, including three versions of Prismatic Stoicism. Each one lists the subclass, abilities, exotic, stat priority, weapons with god rolls, and armor mods slot by slot.</p>
-    <div class="meta">Sandbox: Monument of Triumph (9.7.0) · Updated Nov 2026</div>
+    <p>Fifteen full Titan builds, five for Crucible and Trials (including an all-automatic-weapons setup and a 190 Weapons SMG build) and ten for raids and endgame PvE, including three versions of Prismatic Stoicism and four built from gear you own. Each one lists the subclass, abilities, exotic, stat priority, weapons with god rolls, and armor mods slot by slot.</p>
+    <div class="meta">Sandbox: Monument of Triumph (9.7.0) · Updated Dec 2026</div>
   </header>
 
   <div class="modes" role="tablist" aria-label="Build mode">
@@ -101,6 +101,20 @@ const RULES = {
 
 const BUILDS = {
  pvp: [
+  {id:"peacekeepers", name:"Arc Peacekeepers SMG Slider", el:"Arc", color:"--arc", exotic:"Peacekeepers",
+   pitch:"A 190 Weapons build with a real payoff. At 186 Weapons, a Lightweight SMG kills in 0.67s instead of 0.73s if every bullet is a crit. Peacekeepers reload the SMG when it's stowed and ready it instantly, and Triumphal Anthem gives damage resistance while you slide.",
+   src:{partial:true, text:"The 186 breakpoint comes from the D2 TTK cheatsheet (Jan 2026); Update 9.7.0 lists no change to Lightweight SMGs. The Multimach perks come from Blueberries (Aug 2026) and Dot Esports. The exotic, armor set, subclass setup, shotgun pairing and mods are my picks, checked against the manifest."},
+   kit:[["Super","Thundercrash"],["Class","Thruster (works in the air)"],["Jump","Catapult Lift"],["Melee","Seismic Strike"],["Grenade","Pulse Grenade"]],
+   aspects:["Knockout","Juggernaut"],
+   fragments:["Spark of Feedback","Spark of Resistance","Spark of Haste","Spark of Recharge"],
+   exoticNote:"While you hold an SMG, handling, airborne effectiveness and movement all improve. SMGs reload when stowed and come out instantly.",
+   stats:"Weapons (190) > Health > Melee",sets:[["Triumphal Anthem",4]],set:"Triumphal Anthem, 4 pieces (my pick, from Crucible). 2-piece Scoot to Loot: sliding grabs nearby ammo and boosts reload and handling. 4-piece Shoot to Scoot: dealing weapon damage improves your slide, and sliding gives damage resistance.",
+   weapons:[
+    {slot:"Kinetic",name:"Multimach CCX",type:"Lightweight SMG",roll:[["Barrel","Hammer-Forged Rifling / Smallbore"],["Mag","Accurized Rounds / Steady Rounds"],["Trait 1","Rangefinder / Dynamic Sway Reduction"],["Trait 2","Kill Clip / Target Lock"],["MW","Range"],["Origin","Skulking Wolf"]],note:"Iron Banner. It's the reason for 190 Weapons. Alt in the Energy slot: Out of Bounds, another Lightweight SMG, paired with a Kinetic-slot special."},
+    {slot:"Energy",name:"Felwinter's Lie",type:"Shotgun (Solar)",roll:[["Barrel","Smallbore / Rifled Barrel"],["Mag","Accurized Rounds"],["Trait 1","Slideshot"],["Trait 2","Iron Reach / Opening Shot"],["MW","Range"],["Origin","Skulking Wolf"]],note:"Iron Banner. Slide in, fire once, then swap to an SMG that has already reloaded."},
+    {slot:"Heavy",name:"21% Delirium",type:"Rapid-Fire machine gun (Arc)",roll:[["Barrel","Corkscrew Rifling / Hammer-Forged Rifling"],["Mag","Extended Mag"],["Trait 1","Overflow"],["Trait 2","Killing Tally"],["Origin","Gun and Run"]],note:"Update 9.7.0 raised Rapid-Fire machine gun ammo from Crucible crates to as many as 62 rounds, depending on magazine size, so run Extended Mag."}],
+   mods:[["Helmet","Kinetic Targeting, Solar Targeting, Weapons stat mod"],["Arms","Kinetic Dexterity, Solar Dexterity, Weapons stat mod"],["Chest","Unflinching Kinetic Aim, Unflinching Solar Aim, Weapons stat mod"],["Legs","Recuperation, Better Already, Weapons stat mod"],["Class item","Outreach, Distribution, Weapons stat mod"]],
+   how:"Fight inside SMG range. With full class energy, sprint at people so Juggernaut's front shield soaks the first shots, then slide into the gunfight for the Triumphal Anthem damage resistance. Aim for the head, because the faster kill needs all crits. If someone is right on top of you, slide with Felwinter's, then swap back to the SMG. Once you break a shield, Knockout boosts your melee, so finish with a punch. Skip long lanes: at range this build loses to pulses and hand cannons."},
   {id:"striker", name:"Arc Striker Duelist", el:"Arc", color:"--arc", exotic:"One-Eyed Mask",
    pitch:"The easiest Titan to win gunfights with. Thruster lets you peek and dodge back out, One-Eyed Mask gives you an overshield after every kill, and Knockout heals you after melee kills.",
    src:{partial:true, text:"From guides: One-Eyed Mask, Knockout and Touch of Thunder, Thruster, and the stat order. Fragments, super and grenade are the standard Striker PvP picks."},
